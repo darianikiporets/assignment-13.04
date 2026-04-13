@@ -8,9 +8,7 @@ func _ready() -> void:
 	pass
 
 func _process(delta: float) -> void:	
-	#_on_clicker_pressed()
-	circle_draw()
-	star_draw()
+
 	pass
 	
 		
@@ -18,21 +16,24 @@ func _process(delta: float) -> void:
 func _on_clicker_pressed() -> void:
 	var button = $clicker
 	print("Button pressed!")
-	circle_draw()
-	star_draw()
+	queue_redraw()
 	
 	pass
 	
 
 	
-func circle_draw() -> void:
+func _draw() -> void:
 	var radius = randf_range(20, 150)
+	var eyes = randf_range(10, 13)
 	var position = randf_range(320, 450)
 	for i in range(0, 10):
 		draw_circle(Vector2(450,320), radius, Color.from_hsv(randf_range(0, 1), 1, 1))
+	for i in range(2,6):
+		draw_circle(Vector2(420,320), eyes, Color.BLACK)
+		draw_circle(Vector2(490,320), eyes, Color.BLACK)
+	draw_line(Vector2(200,200), Vector2(200, 200), Color.BLACK, 10)
 		
 #cool thing ig		
-func star_draw():
 	var r = 100
 	
 	var theta_inc = PI * 2.0 / float(num_points * 2)
@@ -55,6 +56,6 @@ func star_draw():
 		
 		var c = Color.from_hsv(randf_range(0, 1), 1, 1)
 
-		draw_line(Vector2(x, y), Vector2(x1, y1), c, 10)
+		draw_line(Vector2(300,200), Vector2(x1, y1), c, 10)
 		
 	
